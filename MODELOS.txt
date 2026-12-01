@@ -1,0 +1,51 @@
+SELEÇÃO AUTOMÁTICA DE MODELOS
+
+CAPTURA DE TELA INTEIRA
+Ctrl+Alt+T captura o monitor principal e extrai o texto com OCR local do Windows.
+Deixe enunciado e todas as alternativas visíveis antes de usar o atalho.
+Somente o texto extraído é enviado ao Google ao apertar o atalho. A imagem não é enviada.
+A captura fica em memória; não é gravada em arquivo. Não há captura contínua.
+O Gemini lê o texto extraído e apresenta uma resposta explicada.
+Se o texto estiver cortado ou ilegível, a instrução é pedir outra captura.
+Usa o mesmo fluxo e os mesmos modelos da consulta por texto.
+Gráficos, figuras e fórmulas complexas podem não ser reconhecidos corretamente.
+O texto lido aparece abaixo da resposta, para conferência.
+Usa o OCR nativo do Windows em português, com inglês como alternativa do perfil.
+O botão Parar pesquisa e Ctrl+Alt+S também interrompem o OCR local.
+Requer Pillow (já instalado neste computador); instalação: python -m pip install Pillow
+Ctrl+Alt+G continua enviando somente o texto que você copiou com Ctrl+C.
+
+Após atualizar, encerre com Ctrl+Alt+Q e abra iniciar_assistente.vbs novamente.
+Não é mais necessário escolher MODEL: a sequência usa MODELOS_GRATUITOS.
+
+Consulta os modelos disponíveis e tenta os modelos gerais de texto com faixa
+gratuita da lista, conferida em 16/11/2026 na tabela oficial:
+https://ai.google.dev/gemini-api/docs/pricing
+Também inclui variantes Gemma 4 de geração de conteúdo encontradas na API.
+Exclui modelos de áudio, imagem, embeddings e outras tarefas específicas.
+Se a descoberta falhar, tenta a lista fixa conferida.
+
+Para na primeira resposta e informa o modelo usado no Bloco de Notas.
+Em HTTP 404, 429, 500, 502, 503, 504 ou timeout, tenta o próximo modelo.
+Cada tentativa tem timeout de 15 segundos para texto e 30 para imagem.
+Se muitos modelos falharem, ainda pode demorar.
+Começa pelos modelos Flash-Lite. Nas próximas questões da mesma sessão,
+tenta primeiro o último modelo que respondeu e reutiliza a lista descoberta.
+Texto e imagem lembram seus modelos separadamente. A imagem funciona sem consulta de texto anterior.
+O painel de respostas no segundo monitor indica o modelo em consulta.
+
+PAINEL NO SEGUNDO MONITOR
+As respostas agora aparecem em uma janela do próprio script, sem Bloco de Notas
+e sem novos arquivos temporários. O painel é reutilizado a cada questão.
+Escolhe o primeiro monitor não principal do Windows; com apenas um, usa esse.
+Você pode mover e redimensionar a janela enquanto ela estiver aberta.
+Fechar o painel não encerra o script. A próxima consulta reabre o painel.
+Ctrl+Alt+Q encerra o script e o painel. Ctrl+Alt+G continua sendo o atalho de consulta.
+Erros de chave, permissão, conexão ou bloqueio de conteúdo interrompem a sequência.
+Se todos falharem, mostra o resumo por modelo.
+
+ListModels não informa preços. Mantenha o projeto no plano Free: modelos com
+faixa gratuita podem cobrar em projetos com faturamento ativo. O script não
+ativa faturamento nem verifica o plano da conta. Cotas e preços podem mudar.
+
+Testes locais sem consultar a API: python -m unittest test_modelos.py
